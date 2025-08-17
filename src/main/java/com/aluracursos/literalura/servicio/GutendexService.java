@@ -33,7 +33,7 @@ public class GutendexService {
                 for (JsonNode libroJson : resultados) {
                     String tituloEncontrado = libroJson.get("title").asText();
 
-                    // 🔎 Filtramos: debe coincidir con el título, no con autor/temas
+                    // Verificar si el título encontrado contiene el título buscado
                     if (tituloEncontrado.toLowerCase().contains(titulo.toLowerCase())) {
                         Libro libro = new Libro();
                         libro.setTitulo(tituloEncontrado);
@@ -56,7 +56,8 @@ public class GutendexService {
                 }
             }
         } catch (IOException | InterruptedException e) {
-            System.out.println("Ocurrió un error al conectarse con la API Gutendex. Inténtelo de nuevo más tarde.");
+            System.out.println("\nOcurrió un error al conectarse con la API Gutendex." +
+                    "\nInténtelo de nuevo más tarde.");
             //e.printStackTrace();
         }
         return Optional.empty();
