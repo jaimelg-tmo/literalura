@@ -40,7 +40,7 @@ public class LibroService {
         if (libroRepo.findByTituloIgnoreCase(libro.getTitulo()).isPresent()) {
             System.out.println("\n---------------------- LIBRO ----------------------");
             System.out.println("Título: " + libro.getTitulo());
-            System.out.println("\n--------------------------------------------------" +
+            System.out.println("--------------------------------------------------" +
                     "\n¡ Libro existente en la base de datos !" + "\nNo puede agregarse el mismo libro más de una vez." +
                     "\n--------------------------------------------------");
             return;
@@ -86,7 +86,8 @@ public class LibroService {
 
 
         if (idioma.isEmpty()) {
-            System.out.println("No ingresó ningún idioma. Intente nuevamente.");
+            System.out.println("No ingresó ningún idioma. Intente nuevamente." +
+                    "\n================================================");
             return;
         }
 
@@ -97,7 +98,8 @@ public class LibroService {
             case "FR" -> nombreIdioma = "Francés";
             case "PT" -> nombreIdioma = "Portugués";
             default -> {
-                System.out.println("Idioma no válido. Solo se permite: ES, EN, FR, PT.");
+                System.out.println("Idioma no válido.\nSolo se permite: ES, EN, FR, PT." +
+                        "\n================================================");
                 return;
             }
         }
