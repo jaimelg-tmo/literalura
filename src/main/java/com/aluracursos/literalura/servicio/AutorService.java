@@ -27,8 +27,8 @@ public class AutorService {
         }
 
         autores.forEach(a -> {
-            String nacimiento = (a.getAnioNacimiento() != null) ? String.valueOf(a.getAnioNacimiento()) : "Desconocido";
-            String fallecimiento = (a.getAnioFallecimiento() != null) ? String.valueOf(a.getAnioFallecimiento()) : "Desconocido";
+            String nacimiento = (a.getAnioNacimiento() != null) ? String.valueOf(a.getAnioNacimiento()) : "No disponible";
+            String fallecimiento = (a.getAnioFallecimiento() != null) ? String.valueOf(a.getAnioFallecimiento()) : "No disponible";
 
             System.out.println("\n---------------------- AUTOR ----------------------\n" +
                     a.getNombre() + "\n(n. " + nacimiento + " - f. " + fallecimiento + ")" +
